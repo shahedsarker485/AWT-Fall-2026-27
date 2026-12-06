@@ -33,9 +33,14 @@ function CourseCard({ name, students, onAddStudent, onDelete }: CourseCardProps)
       <h3 className="text-lg font-semibold text-white">{name}</h3>
       <p className="mb-3 text-slate-300">
         {students} students{" "}
-        {students >= 40 && (
+                       {students >= 40 && (
           <span className="ml-2 rounded-full bg-orange-500/20 px-2 py-0.5 text-sm text-orange-400">
             🔥 Popular
+          </span>
+        )}
+        {students < 40 && (
+          <span className="ml-2 rounded-full bg-slate-600/40 px-2 py-0.5 text-sm text-slate-300">
+            Less Popular
           </span>
         )}
       </p>
