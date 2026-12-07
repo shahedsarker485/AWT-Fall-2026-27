@@ -1,0 +1,10 @@
+.reg-nav { display: flex; gap: 20px; padding: 10px; background: #222; }
+.reg-nav a { color: white; }
+.reg-content { padding: 20px; }
+.reg-main { max-width: 900px; margin: 0 auto; }
+.btn { padding: 5px 12px; margin-right: 6px; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid gray; padding: 6px; text-align: left; }
+.full { color: red; font-weight: bold; }
+.msg-success { color: green; }
+.msg-error { color: red; }
