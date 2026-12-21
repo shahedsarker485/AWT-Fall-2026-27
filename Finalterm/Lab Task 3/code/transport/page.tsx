@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { validate, FormValues } from "./validate";
 import FormField, { inputClass } from "./components/FormField";
 import StrengthMeter from "./components/StrengthMeter";
@@ -26,6 +26,17 @@ export default function TransportPage() {
   const [values, setValues] = useState<FormValues>(emptyValues);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
+
+  // show the saved application after a reload
+  useEffect(() => {
+    const saved = localStorage.getItem("lastApplication");
+    if (saved) {
+      setValues({ ...emptyValues, ...JSON.parse(saved) });
+      setSubmitted(true);
+    }
+  }, []);
 
   const errors = validate(values);
   const errorCount = Object.keys(errors).length;
@@ -64,13 +75,26 @@ export default function TransportPage() {
     if (Object.keys(validate(values)).length > 0) {
       return;
     }
+
+    // the password is not saved
+    const application = {
+      name: values.name,
+      studentId: values.studentId,
+      route: values.route,
+      slot: values.slot,
+      months: values.months,
+    };
+    localStorage.setItem("lastApplication", JSON.stringify(application));
     setSubmitted(true);
   }
 
   function handleReset() {
+    localStorage.removeItem("lastApplication");
     setValues(emptyValues);
     setTouched({});
     setSubmitted(false);
+    setShowPassword(false);
+    setShowConfirm(false);
   }
 
   const applyClass =
@@ -184,26 +208,46 @@ export default function TransportPage() {
 
             <div className="grid grid-cols-1 gap-x-6 md:grid-cols-2">
               <FormField label="Password" error={errorOf("password")}>
-                <input
-                  type="password"
-                  value={values.password}
-                  onChange={(e) => setField("password", e.target.value)}
-                  onBlur={() => touch("password")}
-                  className={classOf("password")}
-                />
+                <div className="flex gap-2">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    value={values.password}
+                    onChange={(e) => setField("password", e.target.value)}
+                    onBlur={() => touch("password")}
+                    className={classOf("password")}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label="Show or hide password"
+                  >
+                    {showPassword ? "🙈" : "👁️"}
+                  </button>
+                </div>
               </FormField>
 
               <FormField
                 label="Confirm Password"
                 error={errorOf("confirmPassword")}
               >
-                <input
-                  type="password"
-                  value={values.confirmPassword}
-                  onChange={(e) => setField("confirmPassword", e.target.value)}
-                  onBlur={() => touch("confirmPassword")}
-                  className={classOf("confirmPassword")}
-                />
+                <div className="flex gap-2">
+                  <input
+                    type={showConfirm ? "text" : "password"}
+                    value={values.confirmPassword}
+                    onChange={(e) =>
+                      setField("confirmPassword", e.target.value)
+                    }
+                    onBlur={() => touch("confirmPassword")}
+                    className={classOf("confirmPassword")}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirm(!showConfirm)}
+                    aria-label="Show or hide confirm password"
+                  >
+                    {showConfirm ? "🙈" : "👁️"}
+                  </button>
+                </div>
               </FormField>
             </div>
 
